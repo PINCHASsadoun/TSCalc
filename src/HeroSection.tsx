@@ -1,6 +1,6 @@
 import { Box } from "@mui/material";
 import backgroundImage from "../src/assets/images/background.jpg";
-// import { CenterSection } from "./CenterSection";
+import { CenterSection } from "./CenterSection";
 
 export const HeroSection = () => (
   <Box
@@ -26,6 +26,6 @@ export const HeroSection = () => (
       },
     }}
   >
-    {/* <CenterSection /> */}
+    <CenterSection />
   </Box>
 );
