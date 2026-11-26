@@ -14,15 +14,14 @@ export const HeroSection = () => (
       alignItems: "center",
 
       "&::before": {
-        content: "",
+        content: '""',
         position: "fixed",
-        inset: 0,
+        inset: "-10px",
         zIndex: -1,
         backgroundImage: `url(${backgroundImage})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         filter: "blur(10px) saturate(200%)",
-        transform: "scale(1.05)",
       },
     }}
   >
