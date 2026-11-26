@@ -4,7 +4,7 @@ export const CalculatorScreen = () => (
   <Stack
     sx={{
       justifyContent: "space-between",
-      height: "22%",
+      height: "20%",
       padding: "14px 20px",
       backgroundColor: "rgba(255, 255, 255, 0.53)",
       borderRadius: "30px",

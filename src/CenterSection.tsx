@@ -1,6 +1,6 @@
 import { Stack } from "@mui/material";
 import { CalculatorScreen } from "./CalculatorScreen";
-// import { CalculatorKeypad } from "./CalculatorKeypad";
+import { CalculatorKeypad } from "./CalculatorKeypad";
 
 export const CenterSection = () => (
   <Stack
@@ -15,11 +15,10 @@ export const CenterSection = () => (
       border: "1px solid rgba(255, 255, 255, 0.35)",
       borderRadius: "45px",
       boxShadow: "0 8px 32px rgba(0, 0, 0, 0.15)",
-      // fontFamily: "'Trebuchet MS', sans-serif",
       userSelect: "none",
     }}
   >
     <CalculatorScreen />
-    {/* <CalculatorKeypad /> */}
+    <CalculatorKeypad />
   </Stack>
 );
