@@ -1,12 +1,12 @@
 import { Stack } from "@mui/material";
-// import { CalculatorScreen } from "./CalculatorScreen";
+import { CalculatorScreen } from "./CalculatorScreen";
 // import { CalculatorKeypad } from "./CalculatorKeypad";
 
 export const CenterSection = () => (
   <Stack
     sx={{
       justifyContent: "space-between",
-      width: "25%",
+      width: "25vw",
       minWidth: "350px",
       height: "70vh",
       minHeight: "500px",
@@ -19,7 +19,7 @@ export const CenterSection = () => (
       userSelect: "none",
     }}
   >
-    {/* <CalculatorScreen /> */}
+    <CalculatorScreen />
     {/* <CalculatorKeypad /> */}
   </Stack>
 );
