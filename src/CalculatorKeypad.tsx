@@ -1,5 +1,9 @@
 import { Box, Button } from "@mui/material";
 
+interface CalculatorKeypadProps {
+  onButtonClick: (buttonLabel: string) => void;
+}
+
 const keypadButtons = [
   "C",
   "⌫",
@@ -41,7 +45,7 @@ const getButtonColors = (buttonLabel: string) => {
   };
 };
 
-export const CalculatorKeypad = () => (
+export const CalculatorKeypad = ({ onButtonClick }: CalculatorKeypadProps) => (
   <Box
     sx={{
       display: "grid",
@@ -53,6 +57,7 @@ export const CalculatorKeypad = () => (
     {keypadButtons.map((buttonLabel) => (
       <Button
         key={buttonLabel}
+        onClick={() => onButtonClick(buttonLabel)}
         sx={{
           textTransform: "none",
           gridColumn: buttonLabel === "0" ? "span 2" : undefined,

@@ -1,6 +1,14 @@
 import { InputBase, Stack, Typography } from "@mui/material";
 
-export const CalculatorScreen = () => (
+interface CalculatorScreenProps {
+  expression: string;
+  result: string;
+}
+
+export const CalculatorScreen = ({
+  expression,
+  result,
+}: CalculatorScreenProps) => (
   <Stack
     sx={{
       justifyContent: "space-between",
@@ -11,14 +19,16 @@ export const CalculatorScreen = () => (
     }}
   >
     <InputBase
+      value={expression}
+      readOnly
       placeholder="0"
-      //   autoComplete="off"
       autoFocus
       sx={{
         fontSize: "1.75rem",
         fontWeight: "bold",
         color: "rgb(74, 78, 105)",
         fontFamily: "inherit",
+        caretColor: "transparent",
       }}
     />
 
@@ -30,6 +40,8 @@ export const CalculatorScreen = () => (
         color: "rgb(59, 190, 131)",
         fontFamily: "inherit",
       }}
-    />
+    >
+      {result}
+    </Typography>
   </Stack>
 );
