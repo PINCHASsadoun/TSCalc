@@ -152,7 +152,6 @@ export const CenterSection = () => {
         backgroundColor: "rgba(255, 255, 255, 0.25)",
         border: "1px solid rgba(255, 255, 255, 0.35)",
         borderRadius: "45px",
-        boxShadow: "0 8px 32px rgba(0, 0, 0, 0.15)",
         userSelect: "none",
       }}
     >
