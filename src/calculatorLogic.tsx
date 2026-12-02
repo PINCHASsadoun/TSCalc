@@ -88,5 +88,5 @@ export const calculate = (expression: string): string => {
 
   if (!Number.isFinite(total)) return "Error";
 
-  return Number(total.toPrecision(12)).toString();
+  return Number(total.toPrecision(15)).toString();
 };
