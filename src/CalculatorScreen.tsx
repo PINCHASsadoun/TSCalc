@@ -27,7 +27,6 @@ export const CalculatorScreen = ({
         fontSize: "1.75rem",
         fontWeight: "bold",
         color: "rgb(74, 78, 105)",
-        fontFamily: "inherit",
         caretColor: "transparent",
       }}
     />
@@ -38,7 +37,6 @@ export const CalculatorScreen = ({
         fontSize: "2rem",
         fontWeight: "bold",
         color: "rgb(59, 190, 131)",
-        fontFamily: "inherit",
       }}
     >
       {result}

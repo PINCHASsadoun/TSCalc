@@ -29,16 +29,19 @@ const keypadButtons = [
 const getButtonColors = (buttonLabel: string) => {
   if (buttonLabel === "=")
     return { backgroundColor: "rgb(59, 190, 131)", color: "#fff" };
+
   if (buttonLabel === "C" || buttonLabel === "⌫")
     return {
       backgroundColor: "rgba(255, 255, 255, 0.65)",
       color: "rgb(229, 98, 92)",
     };
+
   if ("+-×÷x²".includes(buttonLabel))
     return {
       backgroundColor: "rgba(255, 255, 255, 0.65)",
       color: "rgb(59, 190, 131)",
     };
+
   return {
     backgroundColor: "rgba(255, 255, 255, 0.45)",
     color: "rgb(74, 78, 105)",

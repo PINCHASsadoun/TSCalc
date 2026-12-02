@@ -28,7 +28,6 @@ export const calculate = (expression: string): string => {
       }
 
       let numberValue = Number(numberText);
-      if (Number.isNaN(numberValue)) return "Error";
 
       while (charIndex < expression.length && expression[charIndex] === "²") {
         numberValue = numberValue * numberValue;
@@ -62,7 +61,9 @@ export const calculate = (expression: string): string => {
 
     if (operator === "×" || operator === "÷") {
       const previousNumber = partsToAddOrSubtract.pop() as number;
+
       if (operator === "÷" && nextNumber === 0) return "Error";
+
       partsToAddOrSubtract.push(
         operator === "×"
           ? previousNumber * nextNumber
@@ -74,6 +75,7 @@ export const calculate = (expression: string): string => {
   }
 
   let total = partsToAddOrSubtract[0] as number;
+
   for (
     let partIndex = 1;
     partIndex < partsToAddOrSubtract.length;
@@ -86,5 +88,5 @@ export const calculate = (expression: string): string => {
 
   if (!Number.isFinite(total)) return "Error";
 
-  return String(Number(total.toPrecision(12)));
+  return Number(total.toPrecision(12)).toString();
 };

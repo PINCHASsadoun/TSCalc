@@ -13,11 +13,11 @@ const keyboardKeyToButton: Record<string, string> = {
   Enter: "=",
   "=": "=",
   Backspace: "⌫",
-  Escape: "C",
   Delete: "C",
 };
 
-const isDigit = (character: string) => "0123456789".includes(character);
+const isDigit = (character: string) =>
+  character.length === 1 && "0123456789".includes(character);
 
 const getPreviewResult = (expression: string): string => {
   const hasOperation =
@@ -27,6 +27,7 @@ const getPreviewResult = (expression: string): string => {
   if (!hasOperation) return "";
 
   const calculatedResult = calculate(expression);
+
   return calculatedResult === "Error" ? "" : calculatedResult;
 };
 
@@ -37,12 +38,14 @@ export const CenterSection = () => {
   const handleButtonClick = (buttonLabel: string) => {
     if (buttonLabel === "C") {
       setExpression("");
+
       return;
     }
 
     if (expression === "Error") {
       if (buttonLabel === "⌫") {
         setExpression("");
+
         return;
       }
       if (
@@ -53,11 +56,13 @@ export const CenterSection = () => {
         return;
       }
       setExpression(buttonLabel === "." ? "0." : buttonLabel);
+
       return;
     }
 
     if (buttonLabel === "⌫") {
       setExpression(expression.slice(0, -1));
+
       return;
     }
 
@@ -66,6 +71,7 @@ export const CenterSection = () => {
     if (buttonLabel === "=") {
       if (!expression || operators.includes(lastCharacter)) return;
       setExpression(calculate(expression));
+
       return;
     }
 
@@ -73,6 +79,7 @@ export const CenterSection = () => {
       if (isDigit(lastCharacter) || lastCharacter === "²") {
         setExpression(expression + "²");
       }
+
       return;
     }
 
@@ -84,9 +91,11 @@ export const CenterSection = () => {
       if (operators.includes(lastCharacter)) {
         if (expression === "-" && buttonLabel !== "-") return;
         setExpression(expression.slice(0, -1) + buttonLabel);
+
         return;
       }
       setExpression(expression + buttonLabel);
+
       return;
     }
 
@@ -98,6 +107,7 @@ export const CenterSection = () => {
           ? expression + "0."
           : expression + ".",
       );
+
       return;
     }
 
@@ -108,9 +118,11 @@ export const CenterSection = () => {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const mappedButtonLabel = keyboardKeyToButton[event.key];
+
       if (mappedButtonLabel) {
         event.preventDefault();
         handleButtonClick(mappedButtonLabel);
+
         return;
       }
 
@@ -124,6 +136,7 @@ export const CenterSection = () => {
     };
 
     window.addEventListener("keydown", handleKeyDown);
+
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [expression]);
 
